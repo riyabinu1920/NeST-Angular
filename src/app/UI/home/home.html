@@ -1,0 +1,59 @@
+<div class="container-fluid">
+  <!-- Hero Section -->
+  <section style="background: #667eea; color: white; padding: 50px 20px; text-align: center;">
+    <h1 style="font-size: 36px; margin-bottom: 15px;">NeST Digital</h1>
+    <p style="font-size: 18px;">Digital Solutions for Your Business</p>
+  </section>
+
+  <!-- Carousel Section -->
+  <section style="padding: 40px 20px;">
+    <div class="carousel-container">
+      <div class="carousel-wrapper">
+        <button class="carousel-btn carousel-btn-prev" (click)="prevSlide()">&#10094;</button>
+        
+        <div class="carousel-slides">
+          <div *ngFor="let slide of slides; let i = index" 
+               class="carousel-slide" 
+               [class.active]="currentSlide === i">
+            <img [src]="slide.url" [alt]="slide.alt" class="carousel-image">
+          </div>
+        </div>
+        
+        <button class="carousel-btn carousel-btn-next" (click)="nextSlide()">&#10095;</button>
+      </div>
+
+      <!-- Carousel Indicators -->
+      <div class="carousel-indicators">
+        <button *ngFor="let slide of slides; let i = index"
+                class="indicator"
+                [class.active]="currentSlide === i"
+                (click)="goToSlide(i)">
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section style="padding: 40px 20px; max-width: 800px; margin: 0 auto;">
+    <h2 style="font-size: 24px; margin-bottom: 20px; color: #333;">Welcome to NeST Digital</h2>
+    <p style="font-size: 16px; line-height: 1.8; color: #666; margin-bottom: 10px;">
+      We are a global leader in digital transformation and IT solutions.
+    </p>
+    <p style="font-size: 16px; line-height: 1.8; color: #666; margin-bottom: 20px;">
+      NeST Digital provides digital transformation solutions to businesses worldwide. With 25+ years of experience, we serve 60+ clients across 6 countries.
+    </p>
+
+    <h2 style="font-size: 24px; margin-bottom: 20px; color: #333;">Industries We Serve</h2>
+    <p style="font-size: 16px; line-height: 1.8; color: #666; margin-bottom: 15px;">
+      We have expertise across multiple industries and sectors.
+    </p>
+    <ul>
+      <li style="font-size: 16px; color: #667eea; margin-bottom: 10px;">Mobility</li>
+      <li style="font-size: 16px; color: #667eea; margin-bottom: 10px;">Healthcare</li>
+      <li style="font-size: 16px; color: #667eea; margin-bottom: 10px;">Finance</li>
+      <li style="font-size: 16px; color: #667eea; margin-bottom: 10px;">Aerospace</li>
+      <li style="font-size: 16px; color: #667eea; margin-bottom: 10px;">Industrial</li>
+      <li style="font-size: 16px; color: #667eea; margin-bottom: 10px;">Insurance</li>
+    </ul>
+  </section>
+</div>
